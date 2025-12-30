@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"& ''.specify/scripts/powershell/create-new-feature.ps1'' -Json -ShortName ''robotics-ui-theme'' -Number 5\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"& ''.specify/scripts/powershell/setup-plan.ps1'' -Json\")",
+      "Bash(dir \"C:\\\\Users\\\\HP\\\\Desktop\\\\AI-Book\\\\My-Book\\\\src\\\\css\")"
+    ]
+  }
+}
+

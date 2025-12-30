@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+/* =========================
+   Sidebar Container
+   ========================= */
+.theme-doc-sidebar-container {
+  background:
+    radial-gradient(circle at top, rgba(56,189,248,0.08), transparent 40%),
+    linear-gradient(180deg, #020617, #0f172a);
+  border-right: 1px solid rgba(148,163,184,0.15);
+}
+.hero {
+  background: linear-gradient(135deg, #0a0a1a, #1f1f3a); /* neon dark gradient */
+  color: #00ffeA; /* neon cyan text */
+}
+
+/* Main title */
+.hero__title {
+  color: #00ffeA !important; /* override default */
+  font-family: 'Orbitron', sans-serif; /* futuristic font */
+  text-shadow: 0 0 6px #00ffeA, 0 0 12px #ff00ff;
+}
+
+/* Tagline / subtitle */
+.hero__subtitle {
+  color: #ff00ff !important; /* neon magenta */
+  font-family: 'Orbitron', sans-serif;
+  text-shadow: 0 0 5px #ff00ff, 0 0 10px #00ffeA;
+}
+
+/* =========================
+   Sidebar Menu
+   ========================= */
+.menu {
+  padding: 1rem;
+}
+
+/* Sidebar links */
+.menu__link {
+  color: #c7d2fe;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Hover */
+.menu__link:hover {
+  background: rgba(56,189,248,0.12);
+  color: #e0f2fe;
+  transform: translateX(4px);
+}
+
+/* Active page */
+.menu__link--active {
+  background: linear-gradient(
+    135deg,
+    rgba(56,189,248,0.25),
+    rgba(139,92,246,0.25)
+  );
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================
+   Category Labels
+   ========================= */
+.menu__list-item-collapsible > .menu__link {
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+/* Expand icon */
+.menu__caret {
+  color: #60a5fa;
+}
+
+/* =========================
+   Scrollbar (optional)
+   ========================= */
+.theme-doc-sidebar-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.theme-doc-sidebar-container::-webkit-scrollbar-thumb {
+  background: rgba(56,189,248,0.3);
+  border-radius: 4px;
+}
+/* =========================
+   Footer – neon cyberpunk theme
+   ========================= */
+.footer {
+  background-color: #0a0a1a; /* dark base */
+  color: #00ffeA; /* neon cyan text */
+  padding: 3rem 1.5rem;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.footer a {
+  color: #ff00ff; /* neon magenta for links */
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer a:hover {
+  color: #00ffeA; /* neon cyan on hover */
+  text-shadow: 0 0 6px #00ffeA, 0 0 12px #ff00ff;
+}
+
+.footer .footer__title {
+  color: #00ffeA; /* neon cyan section titles */
+  margin-bottom: 0.5rem;
+}
+
+.footer p {
+  color: #9ca3af; /* subtle gray for normal text */
+}

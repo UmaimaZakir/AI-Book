@@ -1,0 +1,119 @@
+/* =========================
+   Import futuristic font
+   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+/* =========================
+   Main Section – Neural Space
+   ========================= */
+.features {
+  display: flex;
+  align-items: center;
+  padding: 5rem 0;
+  width: 100%;
+
+  /* vibrant neon gradient – cyberpunk vibe */
+  background:
+    radial-gradient(circle at 20% 10%, rgba(0, 255, 234, 0.15), transparent 35%),
+    radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.12), transparent 40%),
+    linear-gradient(180deg, #0a0a1a 0%, #1f1f3a 100%);
+}
+
+/* =========================
+   Columns
+   ========================= */
+.features .col {
+  padding: 2.2rem 1.6rem;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Hover – futuristic lift with neon glow */
+.features .col:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.95),
+    rgba(2, 6, 23, 0.95)
+  );
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 234, 0.3),
+    0 20px 40px rgba(255, 0, 255, 0.25);
+  transform: translateY(-10px);
+}
+
+/* =========================
+   SVG – multicolor breathing glow
+   ========================= */
+.featureSvg {
+  height: 170px;
+  width: 170px;
+  margin-bottom: 1.4rem;
+
+  filter:
+    drop-shadow(0 0 14px rgba(0, 255, 234, 0.35))
+    saturate(1.1);
+
+  animation: aiGlow 6s ease-in-out infinite;
+}
+
+/* Glow animation – multicolor neon pulse */
+@keyframes aiGlow {
+  0% {
+    filter: drop-shadow(0 0 12px rgba(0, 255, 234, 0.3));
+  }
+  25% {
+    filter: drop-shadow(0 0 18px rgba(255, 0, 255, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgba(0, 255, 234, 0.6));
+  }
+  75% {
+    filter: drop-shadow(0 0 18px rgba(255, 0, 255, 0.4));
+  }
+  100% {
+    filter: drop-shadow(0 0 12px rgba(0, 255, 234, 0.3));
+  }
+}
+
+/* =========================
+   Titles – futuristic font + neon gradient
+   ========================= */
+.features h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 0.6rem;
+
+  /* vibrant gradient text */
+  background: linear-gradient(90deg, #00ffeA, #ff00ff, #7f00ff);
+background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================
+   Description text
+   ========================= */
+.features p {
+  color: #c0c0c0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* =========================
+   Inline code – neon accent
+   ========================= */
+.features code {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 234, 0.25),
+    rgba(255, 0, 255, 0.25)
+  );
+  color: #00ffeA;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.85em;
+}

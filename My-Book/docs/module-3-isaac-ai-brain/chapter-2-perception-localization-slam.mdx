@@ -1,0 +1,132 @@
+---
+title: "Chapter 2: Perception, Localization & SLAM"
+sidebar_label: "Perception, Localization & SLAM"
+description: "Understanding Visual SLAM fundamentals and the role of Isaac ROS in robot localization"
+---
+
+import {LearningObjective, ConceptExplanation, KeyTakeaway, ReviewQuestion, DiagramPlaceholder} from '@site/src/components/EducationalComponents';
+
+# Chapter 2: Perception, Localization & SLAM
+
+## Learning Objectives
+- <LearningObjective>Students will understand the fundamentals of Visual SLAM and how robots perceive their environment</LearningObjective>
+- <LearningObjective>Students will be able to explain the role of Isaac ROS in perception and localization</LearningObjective>
+- <LearningObjective>Students will understand how robots determine their position in space</LearningObjective>
+
+## Introduction to Visual SLAM
+
+<ConceptExplanation>
+Think of Visual SLAM (Simultaneous Localization and Mapping) as a robot's ability to draw a map of its environment while simultaneously figuring out where it is on that map. It's like being in an unfamiliar city and using landmarks to both understand where you are and draw a map of the area as you explore.
+</ConceptExplanation>
+
+<DiagramPlaceholder description="Diagram showing a robot moving through an environment, creating a map while tracking its position, with visual features and landmarks identified" title="Visual SLAM Concept" />
+
+### What is SLAM?
+
+SLAM stands for Simultaneous Localization and Mapping. It's a fundamental capability for autonomous robots that involves:
+
+- **Mapping**: Creating a representation of the environment
+- **Localization**: Determining the robot's position within that map
+- **Simultaneous**: Both processes happen concurrently in real-time
+
+## Visual SLAM Fundamentals
+
+### Key Components of Visual SLAM
+
+Visual SLAM systems typically include:
+
+- **Feature Detection**: Identifying distinctive points in images
+- **Feature Tracking**: Following these features across multiple frames
+- **Pose Estimation**: Calculating the robot's position and orientation
+- **Map Building**: Creating a representation of the environment
+- **Loop Closure**: Recognizing previously visited locations
+
+<DiagramPlaceholder description="Diagram showing the Visual SLAM pipeline: camera input → feature detection → feature tracking → pose estimation → map building" title="Visual SLAM Pipeline" />
+
+### Feature Detection and Matching
+
+Feature detection is crucial for Visual SLAM:
+
+- **Corners**: Points where edges intersect (e.g., Harris corner detector)
+- **Edges**: Boundaries between different surfaces
+- **Descriptors**: Unique signatures that allow matching features across frames
+- **Keypoints**: Locations of interest in the image with associated descriptors
+
+### Pose Estimation
+
+The pose estimation process involves:
+
+- **Visual Odometry**: Estimating motion between consecutive frames
+- **Bundle Adjustment**: Optimizing camera poses and 3D point positions
+- **Motion Models**: Using IMU and wheel odometry to improve estimates
+
+## Role of Isaac ROS
+
+### Isaac ROS Overview
+
+Isaac ROS is NVIDIA's collection of hardware-accelerated perception packages for ROS 2. It provides:
+
+- **GPU-accelerated algorithms**: Leveraging CUDA and Tensor Cores
+- **Perception pipelines**: Optimized for robotics applications
+- **Sensor processing**: High-performance processing of camera, LiDAR, and other sensors
+
+<DiagramPlaceholder description="Diagram showing Isaac ROS as a bridge between sensors and SLAM algorithms, with GPU acceleration improving performance" title="Isaac ROS Architecture" />
+
+### Isaac ROS and SLAM
+
+Isaac ROS enhances SLAM capabilities through:
+
+- **Hardware acceleration**: GPU-accelerated feature detection and matching
+- **Optimized algorithms**: Performance improvements for real-time operation
+- **Sensor fusion**: Integration of multiple sensor modalities
+- **Deep learning integration**: AI-enhanced perception capabilities
+
+### Isaac ROS Packages for SLAM
+
+- **Isaac ROS Visual SLAM**: GPU-accelerated Visual SLAM
+- **Isaac ROS Stereo Dense Reconstruction**: 3D environment mapping
+- **Isaac ROS AprilTag**: Marker-based localization
+- **Isaac ROS Detection 2D**: Object detection for semantic mapping
+
+## How Robots Understand Where They Are
+
+### Localization Process
+
+Robots determine their position through:
+
+- **Initial pose estimation**: Starting with a known or estimated position
+- **Sensor fusion**: Combining data from cameras, IMUs, and wheel encoders
+- **Map matching**: Comparing sensor data with stored map information
+- **Particle filtering**: Maintaining multiple possible locations with probabilities
+
+<DiagramPlaceholder description="Diagram showing robot localization: sensor data → map matching → position estimate with confidence" title="Robot Localization Process" />
+
+### Map Representations
+
+Different map types serve different purposes:
+
+- **Occupancy Grids**: 2D or 3D grids indicating occupied/free space
+- **Topological Maps**: Graphs of locations connected by traversable paths
+- **Metric Maps**: Precise geometric representations of the environment
+- **Semantic Maps**: Maps with object and area labels
+
+### Challenges in Localization
+
+- **Dynamic environments**: Moving objects changing the scene
+- **Appearance changes**: Lighting, weather, and seasonal variations
+- **Sensor limitations**: Noise, occlusions, and limited field of view
+- **Computational constraints**: Real-time processing requirements
+
+## Key Takeaways
+
+<KeyTakeaway>Visual SLAM enables robots to simultaneously map their environment and determine their position within it</KeyTakeaway>
+<KeyTakeaway>Isaac ROS provides GPU-accelerated perception capabilities that enhance SLAM performance</KeyTakeaway>
+<KeyTakeaway>Successful localization requires sensor fusion and robust map representations</KeyTakeaway>
+
+## Review Questions
+
+<ReviewQuestion>What are the key components of a Visual SLAM system, and how do they work together?</ReviewQuestion>
+
+<ReviewQuestion>How does Isaac ROS enhance traditional SLAM capabilities through GPU acceleration?</ReviewQuestion>
+
+<ReviewQuestion>What are the main challenges in robot localization, and how are they typically addressed?</ReviewQuestion>

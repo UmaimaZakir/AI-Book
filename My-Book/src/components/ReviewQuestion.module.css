@@ -1,0 +1,26 @@
+.reviewQuestion {
+  border-left: 4px solid #f0ad4e;
+  background-color: #fffdf8;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.reviewQuestionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.reviewQuestionHeader svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+.reviewQuestionContent {
+  line-height: 1.6;
+}

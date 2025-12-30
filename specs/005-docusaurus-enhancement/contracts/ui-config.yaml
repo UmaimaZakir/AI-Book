@@ -1,0 +1,208 @@
+# Docusaurus Theme Configuration API Contract
+
+**Feature**: 005-docusaurus-enhancement
+**Created**: 2025-12-25
+**Status**: Complete
+
+## Overview
+
+This document defines the API contracts for the custom UI components that will be implemented as part of the robotics-themed UI redesign. These components will enhance the educational book platform with specialized elements for technical content presentation.
+
+## Component Contracts
+
+### 1. RoboticsInfoCard Component
+
+**Purpose**: Display important technical concepts and definitions in a visually distinct card format
+
+**Props Interface**:
+```typescript
+interface RoboticsInfoCardProps {
+  title: string;           // Required: Title of the info card
+  children: ReactNode;     // Required: Content of the info card
+  variant?: 'default' | 'warning' | 'success' | 'info'; // Optional: Visual variant
+  icon?: string;          // Optional: Icon name to display
+  className?: string;     // Optional: Additional CSS classes
+}
+```
+
+**Behavior**:
+- Renders content in a card with robotics-themed styling
+- Applies different color schemes based on variant
+- Includes appropriate icons for visual recognition
+- Responsive layout that works on all device sizes
+
+**Example Usage**:
+```jsx
+<RoboticsInfoCard title="Key Concept" variant="info">
+  <p>This is an important technical concept that students should understand.</p>
+</RoboticsInfoCard>
+```
+
+### 2. ResearchCallout Component
+
+**Purpose**: Highlight important research findings, insights, or special notes
+
+**Props Interface**:
+```typescript
+interface ResearchCalloutProps {
+  title: string;           // Required: Title of the callout
+  children: ReactNode;     // Required: Content of the callout
+  type?: 'research' | 'note' | 'warning' | 'important'; // Optional: Type of callout
+  source?: string;        // Optional: Source reference for research callouts
+  expandable?: boolean;    // Optional: Whether content can be expanded/collapsed
+  defaultExpanded?: boolean; // Optional: Initial expanded state
+}
+```
+
+**Behavior**:
+- Displays content with distinctive research-oriented styling
+- Optional expandable functionality for long content
+- Includes source attribution where applicable
+- Maintains accessibility standards
+
+**Example Usage**:
+```jsx
+<ResearchCallout title="Research Insight" type="research" source="IEEE Robotics 2024">
+  <p>Recent studies show that embodied AI systems perform better with...</p>
+</ResearchCallout>
+```
+
+### 3. EnhancedSidebar Component
+
+**Purpose**: Improved sidebar navigation with progress tracking and module organization
+
+**Props Interface**:
+```typescript
+interface EnhancedSidebarProps {
+  currentModule: string;           // Required: Current module identifier
+  currentChapter: string;          // Required: Current chapter identifier
+  modules: ModuleNavigation[];     // Required: Navigation structure
+  onChapterChange: (chapterId: string) => void; // Required: Callback for chapter changes
+  showProgress?: boolean;         // Optional: Whether to show progress indicators
+}
+```
+
+**ModuleNavigation Interface**:
+```typescript
+interface ModuleNavigation {
+  id: string;
+  title: string;
+  chapters: ChapterNavigation[];
+  progress?: number;
+}
+
+interface ChapterNavigation {
+  id: string;
+  title: string;
+  path: string;
+  isCompleted?: boolean;
+}
+```
+
+**Behavior**:
+- Displays organized module and chapter structure
+- Shows progress indicators for each module
+- Highlights current location
+- Enables navigation between chapters and modules
+
+### 4. TechnicalContentBlock Component
+
+**Purpose**: Specialized container for technical content like equations, code, or diagrams
+
+**Props Interface**:
+```typescript
+interface TechnicalContentBlockProps {
+  title?: string;                 // Optional: Title for the content block
+  type: 'equation' | 'code' | 'diagram' | 'definition' | 'example'; // Required: Type of technical content
+  children: ReactNode;            // Required: The technical content
+  caption?: string;              // Optional: Caption or description
+  language?: string;             // Optional: For code blocks, specifies language
+  numbered?: boolean;            // Optional: Whether to add numbering
+  number?: string;               // Optional: Custom number override
+}
+```
+
+**Behavior**:
+- Applies appropriate styling based on content type
+- Handles syntax highlighting for code blocks
+- Formats equations with proper spacing
+- Adds numbering and captions as needed
+- Responsive layout for different content types
+
+**Example Usage**:
+```jsx
+<TechnicalContentBlock type="equation" title="Motion Planning Equation" numbered={true}>
+  <div>τ = f(q, q̇, q̈)</div>
+  <p>Where τ represents torque, q represents joint positions, etc.</p>
+</TechnicalContentBlock>
+```
+
+## Theme Configuration Contract
+
+### 1. ThemeOptions Interface
+
+**Purpose**: Define the configuration options for the robotics theme
+
+**Interface**:
+```typescript
+interface ThemeOptions {
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    text: string;
+    success: string;
+    warning: string;
+    error: string;
+  };
+  typography: {
+    fontFamily: string;
+    headingFontFamily: string;
+    codeFontFamily: string;
+    baseSize: number;
+    lineHeight: number;
+  };
+  spacing: {
+    unit: number;
+    scale: number[];
+  };
+  components: {
+    infoCard: ComponentTheme;
+    researchCallout: ComponentTheme;
+    navigation: ComponentTheme;
+  };
+}
+```
+
+**Behavior**:
+- Provides a consistent interface for theme customization
+- Supports both light and dark mode configurations
+- Enables easy theme switching
+- Maintains accessibility standards across themes
+
+## CSS Custom Properties Contract
+
+### 1. Custom CSS Properties
+
+The theme will expose the following CSS custom properties for further customization:
+
+```css
+/* Color properties */
+--ifm-color-primary: #00b4d8;
+--ifm-color-primary-dark: #0096c7;
+--ifm-color-primary-darker: #0077b6;
+--robotics-accent-color: #52b788;
+--robotics-background-dark: #1a2332;
+
+/* Typography properties */
+--robotics-font-family: 'Inter', sans-serif;
+--robotics-code-font-family: 'Fira Code', monospace;
+--robotics-base-font-size: 18px;
+
+/* Spacing properties */
+--robotics-spacing-unit: 0.5rem;
+--robotics-border-radius: 6px;
+```
+
+These properties allow for fine-tuning of the theme without modifying the core CSS files.

@@ -1,0 +1,18 @@
+.educationalHeader {
+  border-bottom: 2px solid var(--ifm-color-primary);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.educationalDescription {
+  font-size: 1.2rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 997px) {
+  .educationalHeader {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

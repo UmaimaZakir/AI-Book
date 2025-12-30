@@ -1,0 +1,139 @@
+---
+title: "Chapter 3: Planning Movement with Nav2"
+sidebar_label: "Planning Movement with Nav2"
+description: "Understanding path planning and navigation challenges for humanoid robots with Nav2"
+---
+
+import {LearningObjective, KeyTakeaway, ReviewQuestion, DiagramPlaceholder} from '@site/src/components/EducationalComponents';
+
+# Chapter 3: Planning Movement with Nav2
+
+## Learning Objectives
+- <LearningObjective>Students will understand what path planning is and its role in robot navigation</LearningObjective>
+- <LearningObjective>Students will be able to explain the specific navigation challenges for humanoid robots</LearningObjective>
+- <LearningObjective>Students will understand how navigation plans are converted to actual robot movement</LearningObjective>
+
+## Introduction to Path Planning
+
+<DiagramPlaceholder description="Diagram showing a robot planning a path from start to goal through an environment, with obstacles and the planned route visualized" title="Path Planning Concept" />
+
+### What is Path Planning?
+
+Path planning is the process of finding a valid route from a starting position to a goal position while avoiding obstacles. For robots, this involves:
+
+- **Global planning**: Finding an optimal route across the entire map
+- **Local planning**: Adjusting the path in real-time to avoid dynamic obstacles
+- **Trajectory generation**: Creating smooth, executable motion commands
+
+### Types of Path Planning
+
+- **Global planners**: Plan the overall route using a complete map
+- **Local planners**: Adjust the path in real-time using sensor data
+- **Hybrid planners**: Combine global and local approaches
+
+## Navigation Challenges for Humanoids
+
+### Unique Challenges for Humanoid Robots
+
+Humanoid robots face specific navigation challenges that differ from wheeled or tracked robots:
+
+- **Stability requirements**: Maintaining balance while moving
+- **Step planning**: Selecting appropriate footholds for walking
+- **Center of mass**: Managing weight distribution during movement
+- **Multi-modal locomotion**: Different movement patterns for different situations
+
+<DiagramPlaceholder description="Diagram showing a humanoid robot navigating with stability considerations, step planning, and center of mass management" title="Humanoid Navigation Challenges" />
+
+### Balance and Stability
+
+Humanoid navigation must consider:
+
+- **Zero Moment Point (ZMP)**: Ensuring the robot's center of pressure remains stable
+- **Capture Point**: Predicting where the robot must step to maintain balance
+- **Walking patterns**: Different gaits for different speeds and conditions
+- **Recovery strategies**: Actions to take when balance is compromised
+
+### Terrain Navigation
+
+Humanoid robots must navigate various terrains:
+
+- **Step height variations**: Stairs, curbs, and uneven surfaces
+- **Surface properties**: Slippery, soft, or unstable surfaces
+- **Narrow passages**: Fitting through tight spaces while maintaining balance
+- **Obstacle interaction**: Navigating around objects while maintaining humanoid form
+
+## Nav2 Framework Overview
+
+### Navigation Stack 2 (Nav2)
+
+Nav2 is the navigation stack for ROS 2, providing:
+
+- **Behavior trees**: Modular, configurable navigation behaviors
+- **Lifecycle management**: Proper state management for navigation components
+- **Plugin architecture**: Extensible system for custom planners
+- **Simulation support**: Testing and development tools
+
+<DiagramPlaceholder description="Diagram showing the Nav2 architecture with behavior trees, planners, controllers, and sensors" title="Nav2 Architecture" />
+
+### Core Nav2 Components
+
+- **Global Planner**: Plans the overall path from start to goal
+- **Local Planner**: Adjusts the path in real-time to avoid obstacles
+- **Controller**: Converts planned paths to velocity commands
+- **Recovery behaviors**: Actions when navigation fails
+
+### Behavior Trees in Nav2
+
+Behavior trees provide a flexible way to structure navigation logic:
+
+- **Conditional nodes**: Check if conditions are met
+- **Action nodes**: Execute specific navigation tasks
+- **Decorator nodes**: Modify behavior of other nodes
+- **Sequence/Selector nodes**: Control flow logic
+
+## From Map to Motion
+
+### Navigation Pipeline
+
+The complete navigation process involves:
+
+1. **Map creation**: Building a representation of the environment
+2. **Goal setting**: Defining the destination
+3. **Global planning**: Computing the overall route
+4. **Local planning**: Adjusting for real-time obstacles
+5. **Control execution**: Converting plans to robot commands
+6. **Feedback and adjustment**: Monitoring progress and correcting
+
+<DiagramPlaceholder description="Diagram showing the complete navigation pipeline: map → goal → global plan → local plan → control → robot movement" title="Navigation Pipeline" />
+
+### Trajectory Execution
+
+Converting navigation plans to actual movement involves:
+
+- **Velocity commands**: Sending speed and direction to robot motors
+- **Trajectory following**: Following a smooth path with appropriate timing
+- **Dynamic adjustment**: Modifying movement based on sensor feedback
+- **Safety monitoring**: Ensuring safe execution of movements
+
+### Humanoid-Specific Considerations
+
+For humanoid robots, the map-to-motion process must consider:
+
+- **Footstep planning**: Calculating appropriate step locations
+- **Walking controllers**: Generating stable walking patterns
+- **Balance maintenance**: Ensuring stability during movement
+- **Humanoid kinematics**: Accounting for the specific joint structure
+
+## Key Takeaways
+
+<KeyTakeaway>Path planning involves finding valid routes while avoiding obstacles through global and local planning approaches</KeyTakeaway>
+<KeyTakeaway>Humanoid robots face unique navigation challenges related to balance, stability, and step planning</KeyTakeaway>
+<KeyTakeaway>Nav2 provides a flexible framework for robot navigation with behavior trees and plugin architecture</KeyTakeaway>
+
+## Review Questions
+
+<ReviewQuestion>What is the difference between global and local path planning, and why are both necessary?</ReviewQuestion>
+
+<ReviewQuestion>What are the specific navigation challenges that humanoid robots face compared to other robot types?</ReviewQuestion>
+
+<ReviewQuestion>How does the Nav2 framework structure navigation using behavior trees and lifecycle management?</ReviewQuestion>

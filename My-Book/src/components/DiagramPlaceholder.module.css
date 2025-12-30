@@ -1,0 +1,36 @@
+.diagramPlaceholder {
+  border: 2px dashed #ccc;
+  background-color: #f9f9f9;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.diagramPlaceholderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.diagramPlaceholderHeader svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.diagramPlaceholderContent {
+  text-align: left;
+  line-height: 1.6;
+}
+
+.diagramPlaceholderNote {
+  font-style: italic;
+  color: #666;
+  margin-top: 0.5rem;
+  font-size: 0.9em;
+}

@@ -1,0 +1,107 @@
+---
+title: "How to Extend This Module"
+sidebar_label: "Extending the Module"
+---
+
+# How to Extend This Module
+
+This document provides guidance on how to extend the ROS 2 educational module with additional content while maintaining consistency with the existing pedagogical approach.
+
+## Adding New Chapters
+
+To add a new chapter to this module:
+
+1. **Create the MDX file** in the `docs/module-1-ros2-nervous-system/` directory
+2. **Follow the established structure** with the same components:
+   - Title and sidebar label in frontmatter
+   - Learning Objectives using `<LearningObjective>` components
+   - Content sections with appropriate headings
+   - Concept Explanations using `<ConceptExplanation>` components
+   - Key Takeaways using `<KeyTakeaway>` components
+   - Review Questions using `<ReviewQuestion>` components
+   - Diagram Placeholders using `<DiagramPlaceholder>` components
+
+3. **Update the sidebar** in `sidebars.js` to include your new chapter:
+   ```js
+   items: [
+     'module-1-ros2-nervous-system/chapter-1-ros2-nervous-system',
+     'module-1-ros2-nervous-system/chapter-2-bridging-ai-agents',
+     'module-1-ros2-nervous-system/chapter-3-urdf-representation',
+     'module-1-ros2-nervous-system/your-new-chapter', // Add this line
+   ],
+   ```
+
+## Using Educational Components
+
+The module includes several custom components for educational content:
+
+### LearningObjective
+```md
+<LearningObjective>
+Students will understand [specific concept or skill].
+</LearningObjective>
+```
+
+### KeyTakeaway
+```md
+<KeyTakeaway>
+[Important concept or insight for students].
+</KeyTakeaway>
+```
+
+### ReviewQuestion
+```md
+<ReviewQuestion>
+[Question to test student comprehension].
+</ReviewQuestion>
+```
+
+### ConceptExplanation
+```md
+<ConceptExplanation>
+[Detailed explanation of a complex concept].
+</ConceptExplanation>
+```
+
+### DiagramPlaceholder
+```md
+<DiagramPlaceholder description="Visual description of what the diagram would show." title="Diagram Title" />
+```
+
+## Maintaining Pedagogical Consistency
+
+When extending the module, maintain these pedagogical principles:
+
+- **No prior ROS knowledge required**: Explain concepts from first principles
+- **Explain before abstracting**: Introduce concrete examples before abstract concepts
+- **Avoid implementation labs**: Focus on conceptual understanding rather than hands-on coding exercises
+- **Clear headings and structure**: Use appropriate heading levels for easy navigation
+- **Text-described diagrams**: Since this is a teaching module, describe visual content in text
+
+## Content Structure Guidelines
+
+Each chapter should follow this structure:
+
+1. **Title and frontmatter** with title, sidebar_label, and description
+2. **Introduction** with learning objectives
+3. **Main content sections** with appropriate headings
+4. **Key concepts** highlighted with ConceptExplanation and KeyTakeaway components
+5. **Review questions** to test understanding
+6. **Summary** with key takeaways
+
+## Adding New Components
+
+If you need to create additional educational components:
+
+1. Create the component in `src/components/`
+2. Follow the same pattern as existing components with appropriate styling
+3. Add corresponding CSS modules for styling
+4. Import and use the component in MDX files
+
+## Style Guidelines
+
+- Use clear, accessible language appropriate for AI students new to robotics
+- Include analogies and real-world examples to illustrate concepts
+- Maintain consistent formatting and structure across all content
+- Use appropriate headings to create a clear hierarchy
+- Include visual elements (described in text) to aid comprehension
